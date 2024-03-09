@@ -39,3 +39,9 @@ classDiagram
     Storage "1" -- "many" DepositItem : contains
     Storage "1" -- "1" Type : has
 ```
+
+```json
+{
+   "test": "value"
+}
+```
