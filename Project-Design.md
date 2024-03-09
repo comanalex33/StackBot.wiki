@@ -10,6 +10,10 @@ classDiagram
         +String email
     }
 
+    class Type {
+        +String name
+    }
+
     class Storage {
         +String name
         +String location
@@ -29,13 +33,9 @@ classDiagram
         +String description
     }
 
-    class Type {
-        +String name
-    }
-
     User "many" -- "many" Storage : contains
     Storage "1" -- "many" Storage : contains
-    Storage "1" -- "1" Type : has
     Storage "1" -- "many" FridgeItem : contains
     Storage "1" -- "many" DepositItem : contains
+    Storage "1" -- "1" Type : has
 ```
