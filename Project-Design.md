@@ -1,30 +1,32 @@
-Welcome to the StackBot wiki!
-
 ```mermaid
 ---
-title: Animal example
+title: StackBot diagram
 ---
 classDiagram
-    note "From Duck till Zebra"
-    Animal <|-- Duck
-    note for Duck "can fly\ncan swim\ncan dive\ncan help in debugging"
-    Animal <|-- Fish
-    Animal <|-- Zebra
-    Animal : +int age
-    Animal : +String gender
-    Animal: +isMammal()
-    Animal: +mate()
-    class Duck{
-        +String beakColor
-        +swim()
-        +quack()
+    class User {
+        +String username
+        +String firstName
+        +String lastName
+        +String email
     }
-    class Fish{
-        -int sizeInFeet
-        -canEat()
+
+    class Storage {
+        +String name
+        +String location
+        +String type
+        Storage[] containedStorages
+        Item[] items
     }
-    class Zebra{
-        +bool is_wild
-        +run()
+
+    class Item {
+        +String name
+        +int count
+        +Date expirationDate
+        +Date warrantyDate
+        +String description
     }
+
+    User "0..*" -- "1..*" Storage : partOf
+    Storage "1" -- "0..*" Storage : contains
+    Storage "1" -- "0..*" Item : contains
 ```
