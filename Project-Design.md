@@ -13,8 +13,6 @@ classDiagram
     class Storage {
         +String name
         +String location
-        Storage[] containedStorages
-        Item[] items
     }
 
     class FridgeItem {
