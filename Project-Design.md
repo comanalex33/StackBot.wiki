@@ -13,20 +13,31 @@ classDiagram
     class Storage {
         +String name
         +String location
-        +String type
         Storage[] containedStorages
         Item[] items
     }
 
-    class Item {
+    class FridgeItem {
         +String name
         +int count
         +Date expirationDate
+        +String description
+    }
+
+    class DepositItem {
+        +String name
+        +int count
         +Date warrantyDate
         +String description
     }
 
-    User "0..*" -- "1..*" Storage : partOf
-    Storage "1" -- "0..*" Storage : contains
-    Storage "1" -- "0..*" Item : contains
+    class Type {
+        +String name
+    }
+
+    User "many" -- "many" Storage : contains
+    Storage "1" -- "many" Storage : contains
+    Storage "1" -- "1" Type : has
+    Storage "1" -- "many" FridgeItem : contains
+    Storage "1" -- "many" DepositItem : contains
 ```
