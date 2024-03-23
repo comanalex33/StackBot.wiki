@@ -18,7 +18,6 @@ classDiagram
 
     class Item {
         +String name
-        +String type
         +int count
         +Date warrantyDate
         +Date expirationDate
@@ -32,4 +31,9 @@ classDiagram
 
 Maybe:
 
-- User Picture
+Storage types:
+
+- House
+- Room
+- Fridge
+- Deposit
