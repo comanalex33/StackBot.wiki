@@ -40,7 +40,6 @@ classDiagram
     Storage "1" -- "many" Item : contains
     Item "1" -- "1" FridgeItem : contains
     Item "1" -- "1" DepositItem : contains
-    Storage "1" -- "1" Type : has
 ```
 
 Maybe:
