@@ -10,12 +10,9 @@ classDiagram
         +String password
     }
 
-    class Type {
-        +String name
-    }
-
     class Storage {
         +String name
+        +String type
         +String location
     }
 
