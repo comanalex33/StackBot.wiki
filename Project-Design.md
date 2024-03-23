@@ -5,7 +5,8 @@ title: StackBot diagram
 classDiagram
     class User {
         +String email
-        +String name
+        +String firstName
+        +String lastName
         +String password
     }
 
