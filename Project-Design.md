@@ -29,8 +29,6 @@ classDiagram
     Storage "1" -- "many" Item : contains
 ```
 
-Maybe:
-
 Storage types:
 
 - House
