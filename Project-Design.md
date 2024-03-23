@@ -11,9 +11,11 @@ classDiagram
     }
 
     class Storage {
+        +Int id
         +String name
         +String type
-        +String location
+        +String description
+        +Int storageId
     }
 
     class Item {
@@ -35,3 +37,27 @@ Storage types:
 - Room
 - Fridge
 - Deposit
+
+Endpoints:
+
+- Auth
+  - Login
+  - Register
+  - VerifyEmail
+- User
+  - GetUserById
+  - GetUserByStorageId
+  - UpdateUserById
+  - DeleteUserById ?
+- Storage
+  - CreateStorage(string name, string type, string description, int storageId)
+  - GetHousesByUserId -> List<Storage>
+  - GetStorageByParentId (House, Room) -> List<Storage>
+  - UpdateStorageById (name and description)
+  - DeleteStorageById (cascade?)
+- Item
+  - CreateItem(string name, ... , int storageId) (storage - Deposit or Fridge)
+  - GetItemsByStorageId (Fridge, Deposit) -> List<Item>
+  - GetItemsByName (string name - as substring!) -> List<Item>
+  - UpdateItemById
+  - DeleteItemById
