@@ -19,6 +19,11 @@ classDiagram
         +String location
     }
 
+    class Item {
+        +String name
+        +int count
+    }
+
     class FridgeItem {
         +String name
         +int count
@@ -35,8 +40,9 @@ classDiagram
 
     User "many" -- "many" Storage : contains
     Storage "1" -- "many" Storage : contains
-    Storage "1" -- "many" FridgeItem : contains
-    Storage "1" -- "many" DepositItem : contains
+    Storage "1" -- "many" Item : contains
+    Item "1" -- "1" FridgeItem : contains
+    Item "1" -- "1" DepositItem : contains
     Storage "1" -- "1" Type : has
 ```
 
