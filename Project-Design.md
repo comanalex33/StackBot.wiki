@@ -18,28 +18,16 @@ classDiagram
 
     class Item {
         +String name
-        +int count
-    }
-
-    class FridgeItem {
-        +String name
-        +int count
-        +Date expirationDate
-        +String description
-    }
-
-    class DepositItem {
-        +String name
+        +String type
         +int count
         +Date warrantyDate
+        +Date expirationDate
         +String description
     }
 
     User "many" -- "many" Storage : contains
     Storage "1" -- "many" Storage : contains
     Storage "1" -- "many" Item : contains
-    Item "1" -- "1" FridgeItem : contains
-    Item "1" -- "1" DepositItem : contains
 ```
 
 Maybe:
